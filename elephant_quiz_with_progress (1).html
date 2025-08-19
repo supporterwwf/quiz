@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Elephant Quiz with Progress Bar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    .quiz-container {
+      width: 60%;
+      margin: 50px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    .question {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+    .options button {
+      display: block;
+      margin: 8px 0;
+      padding: 10px;
+      width: 100%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .progress-bar {
+      width: 100%;
+      background-color: #ddd;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+    .progress {
+      height: 20px;
+      background-color: #4CAF50;
+      width: 0%;
+      border-radius: 5px;
+      transition: width 0.3s;
+    }
+    .score {
+      font-size: 22px;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <div class="progress-bar">
+      <div class="progress" id="progress"></div>
+    </div>
+    <div id="quiz"></div>
+    <div class="score" id="score"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "What is the largest species of elephant?",
+        options: ["Asian Elephant", "Forest Elephant", "Woolly Mammoth", "African Bush Elephant", "Indian Elephant"],
+        answer: 3
+      },
+      {
+        question: "How do elephants primarily communicate over long distances?",
+        options: ["Roaring", "Trumpeting", "Infrasound", "Whistling", "Barking"],
+        answer: 2
+      },
+      {
+        question: "What is the average lifespan of an elephant in the wild?",
+        options: ["20–30 years", "30–40 years", "40–50 years", "60–70 years", "80–90 years"],
+        answer: 3
+      },
+      {
+        question: "What is the main purpose of an elephant’s trunk?",
+        options: ["Defense only", "Breathing only", "Smelling and eating", "Attracting mates", "Making sounds"],
+        answer: 2
+      },
+      {
+        question: "Which of the following is true about elephant tusks?",
+        options: ["Only female elephants have tusks", "All elephants have tusks", "Tusks are made of bone", "Tusks are used only for digging", "Tusks are elongated incisor teeth"],
+        answer: 4
+      },
+      {
+        question: "What is a group of elephants called?",
+        options: ["Herd", "Pack", "Pod", "Troop", "Flock"],
+        answer: 0
+      },
+      {
+        question: "Which continent are elephants not native to?",
+        options: ["Africa", "Asia", "Europe", "India", "Sri Lanka"],
+        answer: 2
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      if (currentQuestion >= questions.length) {
+        document.getElementById("quiz").innerHTML = "";
+        document.getElementById("score").innerText = `Your score: ${score} out of ${questions.length}`;
+        document.getElementById("progress").style.width = "100%";
+        return;
+      }
+
+      const q = questions[currentQuestion];
+      let html = `<div class="question">${q.question}</div><div class="options">`;
+      q.options.forEach((opt, i) => {
+        html += `<button onclick="checkAnswer(${i})">${opt}</button>`;
+      });
+      html += `</div>`;
+      document.getElementById("quiz").innerHTML = html;
+
+      const progressPercent = ((currentQuestion) / questions.length) * 100;
+      document.getElementById("progress").style.width = progressPercent + "%";
+    }
+
+    function checkAnswer(selected) {
+      if (selected === questions[currentQuestion].answer) {
+        score++;
+      }
+      currentQuestion++;
+      setTimeout(loadQuestion, 300);
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
